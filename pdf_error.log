@@ -1,0 +1,27 @@
+Traceback (most recent call last):
+  File "C:\Users\latha\OneDrive\Pictures\Desktop\Multi-Agent-Study-Assistant-main\rag_helper.py", line 76, in load_pdf
+    self.vectorstore.add_documents(chunks)
+  File "C:\Users\latha\OneDrive\Pictures\Desktop\Multi-Agent-Study-Assistant-main\.venv\Lib\site-packages\langchain_core\vectorstores\base.py", line 258, in add_documents
+    return self.add_texts(texts, metadatas, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\latha\OneDrive\Pictures\Desktop\Multi-Agent-Study-Assistant-main\.venv\Lib\site-packages\langchain_chroma\vectorstores.py", line 620, in add_texts
+    embeddings = self._embedding_function.embed_documents(texts)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\latha\OneDrive\Pictures\Desktop\Multi-Agent-Study-Assistant-main\.venv\Lib\site-packages\langchain_community\embeddings\openai.py", line 671, in embed_documents
+    return self._get_len_safe_embeddings(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\latha\OneDrive\Pictures\Desktop\Multi-Agent-Study-Assistant-main\.venv\Lib\site-packages\langchain_community\embeddings\openai.py", line 497, in _get_len_safe_embeddings
+    response = embed_with_retry(
+               ^^^^^^^^^^^^^^^^^
+  File "C:\Users\latha\OneDrive\Pictures\Desktop\Multi-Agent-Study-Assistant-main\.venv\Lib\site-packages\langchain_community\embeddings\openai.py", line 120, in embed_with_retry
+    return embeddings.client.create(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\latha\OneDrive\Pictures\Desktop\Multi-Agent-Study-Assistant-main\.venv\Lib\site-packages\openai\resources\embeddings.py", line 132, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "C:\Users\latha\OneDrive\Pictures\Desktop\Multi-Agent-Study-Assistant-main\.venv\Lib\site-packages\openai\_base_client.py", line 1259, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\latha\OneDrive\Pictures\Desktop\Multi-Agent-Study-Assistant-main\.venv\Lib\site-packages\openai\_base_client.py", line 1047, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}
